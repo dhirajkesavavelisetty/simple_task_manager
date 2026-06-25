@@ -273,32 +273,32 @@ export default function Home() {
         )}
 
         <div className="mb-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-          <div className="mb-6 flex items-center gap-3">
+          <div className="mb-6 flex flex-col gap-3 md:flex-row md:items-center">
             <input
               type="text"
               placeholder="Enter a task..."
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              className="flex-1 rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:ring-2 focus:ring-slate-500"
+              className="w-full md:flex-1 rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:ring-2 focus:ring-slate-500"
             />
 
             <input
               type="date"
               value={dueDate}
               onChange={(e) => setDueDate(e.target.value)}
-              className="rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:ring-2 focus:ring-slate-500"
+              className="w-full md:w-auto rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:ring-2 focus:ring-slate-500"
             />
 
             <input
               type="time"
               value={dueTime}
               onChange={(e) => setDueTime(e.target.value)}
-              className="rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:ring-2 focus:ring-slate-500"
+              className="w-full md:w-auto rounded-xl border border-slate-300 px-4 py-3 text-slate-900 outline-none transition focus:ring-2 focus:ring-slate-500"
             />
 
             <button
               onClick={addTask}
-              className="rounded-xl bg-slate-900 px-5 py-3 font-medium text-white transition hover:scale-[1.02]"
+              className="w-full md:w-auto rounded-xl bg-slate-900 px-5 py-3 font-medium text-white transition hover:scale-[1.02]"
             >
               Add Task
             </button>
@@ -316,7 +316,7 @@ export default function Home() {
             {tasks.map((task) => (
               <div
                 key={task.id}
-                className="flex items-center justify-between border-b border-slate-200 p-6 text-slate-900 last:border-b-0"
+                className="flex flex-col gap-4 border-b border-slate-200 p-6 text-slate-900 last:border-b-0 md:flex-row md:items-center md:justify-between"
               >
                 <div>
                   {editingTaskId === task.id ? (
@@ -367,7 +367,7 @@ export default function Home() {
                     </>
                   )}
                 </div>
-                <div className="flex items-center gap-5">
+                <div className="mt-3 flex flex-wrap items-center gap-3 md:mt-0">
                   <input
                     type="checkbox"
                     checked={task.completed}
