@@ -144,23 +144,34 @@ export default function Home() {
 
   const toggleTask = async (id: number, completed: boolean) => {
     const token = localStorage.getItem("token");
-    const response = await fetch(
-      `${process.env.NEXT_PUBLIC_API_URL}/tasks/${id}`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
+
+    try {
+      const response = await fetch(
+        `${process.env.NEXT_PUBLIC_API_URL}/tasks/${id}`,
+        {
+          method: "PATCH",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            completed,
+          }),
         },
-        body: JSON.stringify({
-          completed,
-        }),
-      },
-    );
+      );
 
-    await response.json();
+      if (!response.ok) {
+        throw new Error("Failed to update task");
+      }
 
-    fetchTasks();
+      setTasks((prev) =>
+        prev.map((task) =>
+          task.id === id ? { ...task, completed } : task,
+        ),
+      );
+    } catch {
+      setError("Could not update task");
+    }
   };
 
   // Local Storage Version (Reference)
