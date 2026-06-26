@@ -29,16 +29,16 @@ export default function SignupPage() {
             "Content-Type": "application/json",
           },
           body: JSON.stringify({ email, password }),
-        }
+        },
       );
 
       const data = await res.json();
       if (!res.ok) {
         setError(data.error || "Signup failed");
-            return;
-    }
+        return;
+      }
 
-    router.push("/login");
+      router.push("/login");
     } catch (err) {
       setError("Server error");
     } finally {
@@ -54,13 +54,9 @@ export default function SignupPage() {
             Authentication
           </p>
 
-          <h1 className="mb-6 text-3xl font-bold text-slate-900">
-            Signup
-          </h1>
+          <h1 className="mb-6 text-3xl font-bold text-slate-900">Signup</h1>
 
-          {error && (
-            <p className="mb-4 text-sm text-red-600">{error}</p>
-          )}
+          {error && <p className="mb-4 text-sm text-red-600">{error}</p>}
 
           <div className="flex flex-col gap-4">
             <input
@@ -91,7 +87,7 @@ export default function SignupPage() {
           <p className="mt-4 text-sm text-slate-500">
             Already have an account?{" "}
             <a href="/login" className="text-slate-900 font-medium underline">
-                Login
+              Login
             </a>
           </p>
         </div>

@@ -79,9 +79,7 @@ export default function Home() {
   //   setTasks(updatedTasks);
   //   localStorage.setItem("tasks", JSON.stringify(updatedTasks));
   // };
-
   const fetchTasks = async () => {
-    console.log("TOKEN FROM STORAGE:", localStorage.getItem("token"));
     const token = localStorage.getItem("token");
     try {
       setLoading(true);
