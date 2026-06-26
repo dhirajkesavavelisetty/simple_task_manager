@@ -256,7 +256,7 @@ app.patch("/tasks/:id", authMiddleware, async (req, res) => {
   try {
     const id = Number(req.params.id);
 
-    const { completed, title, dueDate, dueTime } = req.body;
+    const { completed=null, title=null, dueDate=null, dueTime=null } = req.body;
 
     const updatedTask = await sql`
       UPDATE tasks
