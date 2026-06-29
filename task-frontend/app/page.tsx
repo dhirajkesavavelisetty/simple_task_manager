@@ -31,6 +31,12 @@ export default function Home() {
 
   const router = useRouter();
 
+  const handleUnauthorized = () => {
+    localStorage.removeItem("token");
+    localStorage.removeItem("user");
+    router.push("/login");
+  };
+
   const addTask = async () => {
     if (!title.trim() || !dueDate || !dueTime) {
       setError("Please fill all fields");
@@ -53,6 +59,11 @@ export default function Home() {
         dueTime,
       }),
     });
+
+    if (response.status === 401) {
+      handleUnauthorized();
+      return;
+    }
 
     await response.json();
 
@@ -94,6 +105,11 @@ export default function Home() {
         },
       );
 
+      if (response.status === 401) {
+        handleUnauthorized();
+        return;
+      }
+
       if (!response.ok) {
         throw new Error("Failed to fetch tasks");
       }
@@ -124,12 +140,18 @@ export default function Home() {
 
   const deleteTask = async (id: number) => {
     const token = localStorage.getItem("token");
-    await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tasks/${id}`, {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/tasks/${id}`, {
       method: "DELETE",
       headers: {
         Authorization: `Bearer ${token}`,
       },
     });
+
+    if (response.status === 401) {
+      handleUnauthorized();
+      return;
+    }
+
     fetchTasks();
   };
 
@@ -157,6 +179,11 @@ export default function Home() {
           }),
         },
       );
+
+      if (response.status === 401) {
+        handleUnauthorized();
+        return;
+      }
 
       if (!response.ok) {
         throw new Error("Failed to update task");
@@ -209,6 +236,11 @@ export default function Home() {
         body: JSON.stringify(editForm),
       },
     );
+
+    if (response.status === 401) {
+      handleUnauthorized();
+      return;
+    }
 
     await response.json();
 
